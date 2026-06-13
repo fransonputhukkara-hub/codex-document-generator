@@ -228,76 +228,33 @@ export const DocumentViewer: React.FC<DocumentViewerProps> = ({
     <div className="space-y-6">
       
       {/* Action Control Panel */}
-      <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between space-y-4 xl:space-y-0 bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700/50 no-print">
+      <div className="glass-card p-6 border border-white/20 dark:border-slate-800 shadow-xl flex flex-col xl:flex-row xl:items-center xl:justify-between space-y-4 xl:space-y-0 no-print">
         <div className="flex items-center space-x-3">
           <button 
             onClick={onBack}
-            className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-xl transition-all"
+            className="p-2 text-slate-400 hover:text-slate-655 dark:hover:text-slate-350 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 rounded-xl transition-all"
             title="Back to List"
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
-          <div>
-            <h2 className="text-xl md:text-2xl font-display font-bold text-slate-800 dark:text-white">
+          <div className="text-left">
+            <h2 className="text-xl md:text-2xl font-display font-bold text-slate-850 dark:text-white">
               {doc.docNumber} Viewer
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-slate-500 dark:text-slate-450">
               Assigned Company: <span className="font-semibold">{activeCompany.name}</span>
             </p>
           </div>
         </div>
 
         <div className="flex flex-wrap gap-2">
-          {/* Print */}
-          <button
-            onClick={handlePrint}
-            className="inline-flex items-center px-4 py-2 text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-xl border border-slate-200 dark:border-slate-700 transition-all"
-          >
-            <Printer className="w-4.5 h-4.5 mr-2" /> Print Document
-          </button>
-
-          {/* Download */}
-          <button
-            onClick={handleDownloadPDF}
-            className="inline-flex items-center px-4 py-2 text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-xl border border-slate-200 dark:border-slate-700 transition-all"
-          >
-            <Download className="w-4.5 h-4.5 mr-2" /> Download PDF
-          </button>
-
-          {/* Share WhatsApp */}
-          <button
-            onClick={handleWhatsAppShare}
-            className="inline-flex items-center px-4 py-2 text-sm font-semibold text-emerald-700 dark:text-emerald-450 hover:bg-emerald-50 dark:hover:bg-emerald-950/20 rounded-xl border border-emerald-200 dark:border-emerald-900/40 transition-all"
-          >
-            <Share2 className="w-4.5 h-4.5 mr-2" /> Share Details
-          </button>
-
-          {/* Email */}
-          <button
-            onClick={() => setShowEmailModal(true)}
-            className="inline-flex items-center px-4 py-2 text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-xl border border-slate-200 dark:border-slate-700 transition-all"
-          >
-            <Mail className="w-4.5 h-4.5 mr-2" /> Send Email
-          </button>
-
           {/* Edit */}
           {canManage && (
             <button
               onClick={() => onEdit(doc.id)}
-              className="inline-flex items-center px-4 py-2 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/30 rounded-xl transition-all"
+              className="apple-btn-primary py-2 px-4 text-xs font-semibold"
             >
-              <Edit2 className="w-4.5 h-4.5 mr-2" /> Edit Info
-            </button>
-          )}
-
-          {/* Duplicate */}
-          {!isAccountant && (
-            <button
-              onClick={handleDuplicate}
-              className="inline-flex items-center px-4 py-2 text-sm font-semibold text-slate-700 dark:text-slate-350 hover:bg-slate-50 dark:hover:bg-slate-700 rounded-xl transition-all"
-              title="Duplicate this document"
-            >
-              <Copy className="w-4 h-4 mr-1.5" /> Duplicate
+              <Edit2 className="w-4 h-4 mr-1.5" /> Edit Info
             </button>
           )}
 
@@ -306,10 +263,53 @@ export const DocumentViewer: React.FC<DocumentViewerProps> = ({
             <button
               onClick={handleConvertToInvoice}
               disabled={doc.convertedToInvoice || !!doc.convertedToInvoiceId}
-              className="inline-flex items-center px-4 py-2 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl transition-all disabled:opacity-50 disabled:pointer-events-none"
+              className="apple-btn-primary py-2 px-4 text-xs font-semibold disabled:opacity-50 disabled:pointer-events-none"
             >
-              <ArrowRightLeft className="w-4.5 h-4.5 mr-2" /> 
+              <ArrowRightLeft className="w-4 h-4 mr-1.5" /> 
               {doc.docType === 'quotation' ? 'Convert to Tax Invoice' : 'Convert to Invoice'}
+            </button>
+          )}
+
+          {/* Print */}
+          <button
+            onClick={handlePrint}
+            className="apple-btn-secondary py-2 px-4 text-xs font-semibold"
+          >
+            <Printer className="w-4 h-4 mr-1.5" /> Print Layout
+          </button>
+
+          {/* Download */}
+          <button
+            onClick={handleDownloadPDF}
+            className="apple-btn-secondary py-2 px-4 text-xs font-semibold"
+          >
+            <Download className="w-4 h-4 mr-1.5" /> PDF Copy
+          </button>
+
+          {/* Share WhatsApp */}
+          <button
+            onClick={handleWhatsAppShare}
+            className="inline-flex items-center px-4 py-2 text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/10 dark:hover:bg-emerald-500/20 rounded-xl border border-emerald-500/20 transition-all cursor-pointer"
+          >
+            <Share2 className="w-4 h-4 mr-1.5" /> Share Details
+          </button>
+
+          {/* Email */}
+          <button
+            onClick={() => setShowEmailModal(true)}
+            className="apple-btn-secondary py-2 px-4 text-xs font-semibold"
+          >
+            <Mail className="w-4 h-4 mr-1.5" /> Send Email
+          </button>
+
+          {/* Duplicate */}
+          {!isAccountant && (
+            <button
+              onClick={handleDuplicate}
+              className="apple-btn-secondary py-2 px-4 text-xs font-semibold"
+              title="Duplicate this document"
+            >
+              <Copy className="w-3.5 h-3.5 mr-1.5" /> Duplicate
             </button>
           )}
         </div>
@@ -317,33 +317,37 @@ export const DocumentViewer: React.FC<DocumentViewerProps> = ({
 
       {/* Selector layout drawers (For choosing active Template & Letterhead styles dynamically) */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5 no-print">
-        <div className="bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-150 dark:border-slate-750 flex items-center space-x-4">
-          <Landmark className="w-5 h-5 text-slate-400" />
-          <div className="flex-1">
-            <span className="block text-[10px] uppercase font-bold text-slate-400">Selected Letterhead Design</span>
+        <div className="glass-card p-5 border border-white/20 dark:border-slate-800 shadow-md flex items-center space-x-4">
+          <div className="bg-slate-50 dark:bg-slate-900/60 p-2.5 rounded-xl border border-slate-200/40 dark:border-slate-800/40 text-slate-550 dark:text-slate-400">
+            <Landmark className="w-5 h-5" />
+          </div>
+          <div className="flex-1 text-left">
+            <span className="block text-[10px] uppercase font-bold text-slate-400 dark:text-slate-500">Selected Letterhead Design</span>
             <select
               value={selectedLetterheadId}
               onChange={e => setSelectedLetterheadId(e.target.value)}
-              className="w-full bg-transparent border-none text-sm focus:outline-none dark:text-white font-semibold pt-1"
+              className="w-full bg-transparent border-none text-sm focus:outline-none dark:text-white font-semibold pt-1 cursor-pointer"
             >
               {letterheads.filter(l => l.companyId === doc.companyId).map(l => (
-                <option key={l.id} value={l.id}>{l.name}</option>
+                <option key={l.id} value={l.id} className="dark:bg-slate-900">{l.name}</option>
               ))}
             </select>
           </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-150 dark:border-slate-750 flex items-center space-x-4">
-          <Star className="w-5 h-5 text-slate-400" />
-          <div className="flex-1">
-            <span className="block text-[10px] uppercase font-bold text-slate-400">Selected Print Layout Template</span>
+        <div className="glass-card p-5 border border-white/20 dark:border-slate-800 shadow-md flex items-center space-x-4">
+          <div className="bg-slate-50 dark:bg-slate-900/60 p-2.5 rounded-xl border border-slate-200/40 dark:border-slate-800/40 text-slate-550 dark:text-slate-400">
+            <Star className="w-5 h-5" />
+          </div>
+          <div className="flex-1 text-left">
+            <span className="block text-[10px] uppercase font-bold text-slate-400 dark:text-slate-500">Selected Print Layout Template</span>
             <select
               value={selectedTemplateId}
               onChange={e => setSelectedTemplateId(e.target.value)}
-              className="w-full bg-transparent border-none text-sm focus:outline-none dark:text-white font-semibold pt-1"
+              className="w-full bg-transparent border-none text-sm focus:outline-none dark:text-white font-semibold pt-1 cursor-pointer"
             >
               {templates.map(t => (
-                <option key={t.id} value={t.id}>{t.name}</option>
+                <option key={t.id} value={t.id} className="dark:bg-slate-900">{t.name}</option>
               ))}
             </select>
           </div>
@@ -351,13 +355,13 @@ export const DocumentViewer: React.FC<DocumentViewerProps> = ({
       </div>
 
       {/* Portal Simulation / Quick Action banner */}
-      <div className="bg-slate-100 dark:bg-slate-800/30 p-4 rounded-xl flex flex-col md:flex-row md:items-center justify-between border border-slate-200 dark:border-slate-800 gap-4 no-print text-sm">
-        <div className="flex items-center space-x-2 text-slate-600 dark:text-slate-450">
-          <Eye className="w-5 h-5 text-slate-500" />
+      <div className="glass-card p-4 border border-white/20 dark:border-slate-800 shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4 no-print text-sm">
+        <div className="flex items-center space-x-2.5 text-slate-655 dark:text-slate-400">
+          <Eye className="w-5 h-5 text-slate-400" />
           <span>Simulate Customer Share Portal:</span>
           <button 
             onClick={() => onNavigate('portal', 'view', doc.id)}
-            className="text-blue-600 dark:text-blue-400 font-bold hover:underline"
+            className="text-blue-600 dark:text-blue-400 font-semibold hover:underline inline-flex items-center"
           >
             Click to View Portal Link &rarr;
           </button>
@@ -365,24 +369,30 @@ export const DocumentViewer: React.FC<DocumentViewerProps> = ({
 
         {/* Dynamic status action overrides */}
         {doc.docType.includes('invoice') && (
-          <div className="flex items-center space-x-2">
-            <span className="text-xs text-slate-400 font-bold uppercase">Update Status:</span>
-            <button 
-              onClick={() => handlePaymentStatusChange('paid')} 
-              className={`px-3 py-1 text-xs rounded-lg font-bold border transition-colors ${
-                doc.paymentStatus === 'paid' ? 'bg-green-100 border-green-300 text-green-800' : 'bg-white hover:bg-slate-50 border-slate-200 text-slate-700'
-              }`}
-            >
-              Mark Paid
-            </button>
-            <button 
-              onClick={() => handlePaymentStatusChange('unpaid')} 
-              className={`px-3 py-1 text-xs rounded-lg font-bold border transition-colors ${
-                doc.paymentStatus === 'unpaid' ? 'bg-red-50 border-red-200 text-red-800' : 'bg-white hover:bg-slate-50 border-slate-200 text-slate-700'
-              }`}
-            >
-              Mark Unpaid
-            </button>
+          <div className="flex items-center space-x-3">
+            <span className="text-xs text-slate-400 dark:text-slate-500 font-bold uppercase tracking-wider">Update Status:</span>
+            <div className="bg-slate-100/80 dark:bg-slate-900/85 p-1 rounded-xl flex items-center space-x-1 border border-slate-200/40 dark:border-slate-800/40">
+              <button 
+                onClick={() => handlePaymentStatusChange('paid')} 
+                className={`px-3.5 py-1.5 text-xs rounded-lg font-bold transition-all duration-200 ${
+                  doc.paymentStatus === 'paid' 
+                    ? 'bg-green-500 text-white shadow-sm' 
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                Paid
+              </button>
+              <button 
+                onClick={() => handlePaymentStatusChange('unpaid')} 
+                className={`px-3.5 py-1.5 text-xs rounded-lg font-bold transition-all duration-200 ${
+                  doc.paymentStatus === 'unpaid' 
+                    ? 'bg-red-500 text-white shadow-sm' 
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                Unpaid
+              </button>
+            </div>
           </div>
         )}
       </div>
@@ -390,7 +400,7 @@ export const DocumentViewer: React.FC<DocumentViewerProps> = ({
       {/* RENDER VIEW: A4 printable container sheet */}
       <div className="flex justify-center w-full">
         <div 
-          className={`w-full max-w-[800px] min-h-[1130px] bg-white dark:bg-slate-950 p-12 shadow-md border border-slate-250 dark:border-slate-800 rounded relative watermark-container text-slate-800 dark:text-slate-200 ${themeFontClass}`}
+          className={`w-full max-w-[800px] min-h-[1130px] bg-white dark:bg-slate-950 p-12 shadow-2xl border border-slate-200/80 dark:border-slate-800/80 rounded-[24px] relative watermark-container text-slate-800 dark:text-slate-200 transition-colors duration-300 ${themeFontClass}`}
           id="a4-document-preview-pane"
         >
           {/* Background Watermark */}
@@ -986,70 +996,70 @@ export const DocumentViewer: React.FC<DocumentViewerProps> = ({
 
       {/* Simulated Email Modal Overlay */}
       {showEmailModal && (
-        <div className="fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-50 no-print">
-          <div className="bg-white dark:bg-slate-800 rounded-2xl w-full max-w-lg border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden">
+        <div className="fixed inset-0 bg-slate-955/45 backdrop-blur-md flex items-center justify-center p-4 z-50 no-print">
+          <div className="glass-card w-full max-w-lg border border-white/20 dark:border-slate-800/80 shadow-2xl overflow-hidden font-sans">
             <form onSubmit={triggerSendEmail}>
-              <div className="p-6 border-b border-slate-100 dark:border-slate-700/50">
-                <h3 className="text-lg font-bold text-slate-800 dark:text-white">Simulated Email Sender</h3>
-                <p className="text-xs text-slate-400">BDM Pro Mailer Server</p>
+              <div className="p-6 border-b border-slate-200/40 dark:border-slate-800/40">
+                <h3 className="text-lg font-bold text-slate-850 dark:text-white">Simulated Email Dispatcher</h3>
+                <p className="text-xs text-slate-455 dark:text-slate-500">BDM Pro Mailer Engine</p>
               </div>
 
-              <div className="p-6 space-y-4">
+              <div className="p-6 space-y-4 text-left">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-400 uppercase mb-2">Recipient Email Address</label>
+                  <label className="block text-xs font-semibold text-slate-450 dark:text-slate-500 uppercase mb-2">Recipient Email Address</label>
                   <input 
                     type="email" required
                     value={emailAddress}
                     onChange={e => setEmailAddress(e.target.value)}
-                    className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2 text-sm focus:outline-none dark:text-white"
+                    className="w-full apple-input"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-400 uppercase mb-2">Email Subject Line</label>
+                  <label className="block text-xs font-semibold text-slate-455 dark:text-slate-500 uppercase mb-2">Email Subject Line</label>
                   <input 
                     type="text" required
                     value={emailSubject}
                     onChange={e => setEmailSubject(e.target.value)}
-                    className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2 text-sm focus:outline-none dark:text-white"
+                    className="w-full apple-input"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-400 uppercase mb-2">Message Body</label>
+                  <label className="block text-xs font-semibold text-slate-455 dark:text-slate-500 uppercase mb-2">Message Body</label>
                   <textarea rows={4} required
                     value={emailBody}
                     onChange={e => setEmailBody(e.target.value)}
-                    className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2 text-sm focus:outline-none dark:text-white resize-none"
+                    className="w-full apple-input resize-none"
                   />
                 </div>
 
-                <div className="p-3 bg-slate-50 dark:bg-slate-900/60 rounded-xl flex items-center space-x-2 text-xs text-slate-400">
+                <div className="p-3 bg-slate-50/60 dark:bg-slate-900/60 rounded-xl flex items-center space-x-2 text-xs text-slate-450 border border-slate-200/40 dark:border-slate-800/40">
                   <ShieldCheck className="w-5 h-5 text-blue-500" />
                   <span>The document <b>{doc.docNumber}.pdf</b> will be attached automatically.</span>
                 </div>
               </div>
 
-              <div className="p-6 border-t border-slate-100 dark:border-slate-700/50 flex justify-end space-x-3">
+              <div className="p-6 border-t border-slate-200/40 dark:border-slate-800/40 flex justify-end space-x-3">
                 <button 
                   type="button" 
                   onClick={() => setShowEmailModal(false)}
-                  className="px-4 py-2 text-sm font-semibold text-slate-650 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-xl transition-all"
+                  className="apple-btn-secondary px-4 py-2 text-xs font-semibold"
                 >
                   Cancel
                 </button>
                 <button 
                   type="submit"
                   disabled={emailStatus !== 'idle'}
-                  className="px-5 py-2 text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl transition-all disabled:opacity-50 inline-flex items-center"
+                  className="apple-btn-primary px-5 py-2 text-xs font-semibold disabled:opacity-50 inline-flex items-center"
                 >
                   {emailStatus === 'sending' ? (
                     <>
-                      <RefreshCw className="w-4.5 h-4.5 mr-2 animate-spin" /> Dispatching...
+                      <RefreshCw className="w-4 h-4 mr-1.5 animate-spin" /> Dispatching...
                     </>
                   ) : emailStatus === 'sent' ? (
                     <>
-                      <Check className="w-4.5 h-4.5 mr-2" /> Dispatched!
+                      <Check className="w-4 h-4 mr-1.5" /> Dispatched!
                     </>
                   ) : (
                     'Dispatch Email'

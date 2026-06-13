@@ -132,13 +132,13 @@ export const TemplateEditor: React.FC<TemplateEditorProps> = ({ currentCompanyId
   return (
     <div className="space-y-6">
       {/* Header Panel */}
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between space-y-4 md:space-y-0 bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700/50">
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between space-y-4 md:space-y-0 glass-card p-6 border border-black/5 dark:border-white/5">
         <div>
-          <h2 className="text-2xl font-display font-bold text-slate-800 dark:text-white flex items-center">
-            <Palette className="w-6 h-6 mr-2 text-blue-600 dark:text-blue-400" />
+          <h2 className="text-2xl font-display font-extrabold tracking-tight text-slate-800 dark:text-white flex items-center">
+            <Palette className="w-6 h-6 mr-2.5 text-[#007AFF]" />
             Document Template Canvas
           </h2>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
+          <p className="text-sm text-slate-450 mt-1">
             Build custom letterheads, typography sets, color branding, and watermarks for invoices and quotations.
           </p>
         </div>
@@ -146,7 +146,7 @@ export const TemplateEditor: React.FC<TemplateEditorProps> = ({ currentCompanyId
         <div className="flex space-x-2">
           <button
             onClick={handleCreateNew}
-            className="inline-flex items-center px-4 py-2 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl transition-all shadow-sm shadow-blue-500/10"
+            className="apple-btn-primary"
           >
             <Plus className="w-4 h-4 mr-2" /> Add Template
           </button>
@@ -157,18 +157,18 @@ export const TemplateEditor: React.FC<TemplateEditorProps> = ({ currentCompanyId
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         
         {/* Left sidebar: Controllers drawer */}
-        <div className="lg:col-span-5 bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700/50 p-6 space-y-6 shadow-sm">
+        <div className="lg:col-span-5 glass-card border border-black/5 dark:border-white/5 p-6 space-y-6">
           
           {/* Template Selection Dropdown */}
           <div>
-            <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Select Active Template</label>
+            <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Select Active Template</label>
             <select
               value={selectedTemplate.id}
               onChange={e => {
                 const selected = templates.find(t => t.id === e.target.value);
                 if (selected) setSelectedTemplate(selected);
               }}
-              className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none dark:text-white font-medium"
+              className="apple-input w-full font-semibold"
             >
               {templates.map(t => (
                 <option key={t.id} value={t.id}>
@@ -180,13 +180,13 @@ export const TemplateEditor: React.FC<TemplateEditorProps> = ({ currentCompanyId
 
           {/* Quick theme presets */}
           <div>
-            <span className="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-3">Quick Presets</span>
+            <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-3">Quick Presets</span>
             <div className="grid grid-cols-2 gap-2.5">
               <button 
                 type="button" 
                 onClick={() => handlePresetSelect('modern')}
                 className={`p-3 border rounded-xl text-xs font-bold transition-all flex flex-col items-center justify-center space-y-1.5 ${
-                  selectedTemplate.theme === 'modern' ? 'border-blue-500 bg-blue-50/50 text-blue-700 dark:bg-blue-950/20 dark:text-blue-400' : 'border-slate-200 dark:border-slate-700 dark:text-white'
+                  selectedTemplate.theme === 'modern' ? 'border-[#007AFF] bg-[#007AFF]/5 text-[#007AFF] dark:bg-[#007AFF]/10' : 'border-black/5 dark:border-white/5 dark:text-white'
                 }`}
               >
                 <Sparkles className="w-4.5 h-4.5" />
@@ -196,7 +196,7 @@ export const TemplateEditor: React.FC<TemplateEditorProps> = ({ currentCompanyId
                 type="button" 
                 onClick={() => handlePresetSelect('corporate')}
                 className={`p-3 border rounded-xl text-xs font-bold transition-all flex flex-col items-center justify-center space-y-1.5 ${
-                  selectedTemplate.theme === 'corporate' ? 'border-blue-500 bg-blue-50/50 text-blue-700 dark:bg-blue-950/20 dark:text-blue-400' : 'border-slate-200 dark:border-slate-700 dark:text-white'
+                  selectedTemplate.theme === 'corporate' ? 'border-[#007AFF] bg-[#007AFF]/5 text-[#007AFF] dark:bg-[#007AFF]/10' : 'border-black/5 dark:border-white/5 dark:text-white'
                 }`}
               >
                 <Layers className="w-4.5 h-4.5" />
@@ -206,7 +206,7 @@ export const TemplateEditor: React.FC<TemplateEditorProps> = ({ currentCompanyId
                 type="button" 
                 onClick={() => handlePresetSelect('minimal')}
                 className={`p-3 border rounded-xl text-xs font-bold transition-all flex flex-col items-center justify-center space-y-1.5 ${
-                  selectedTemplate.theme === 'minimal' ? 'border-blue-500 bg-blue-50/50 text-blue-700 dark:bg-blue-950/20 dark:text-blue-400' : 'border-slate-200 dark:border-slate-700 dark:text-white'
+                  selectedTemplate.theme === 'minimal' ? 'border-[#007AFF] bg-[#007AFF]/5 text-[#007AFF] dark:bg-[#007AFF]/10' : 'border-black/5 dark:border-white/5 dark:text-white'
                 }`}
               >
                 <Settings2 className="w-4.5 h-4.5" />
@@ -216,7 +216,7 @@ export const TemplateEditor: React.FC<TemplateEditorProps> = ({ currentCompanyId
                 type="button" 
                 onClick={() => handlePresetSelect('traditional')}
                 className={`p-3 border rounded-xl text-xs font-bold transition-all flex flex-col items-center justify-center space-y-1.5 ${
-                  selectedTemplate.theme === 'traditional' ? 'border-blue-500 bg-blue-50/50 text-blue-700 dark:bg-blue-950/20 dark:text-blue-400' : 'border-slate-200 dark:border-slate-700 dark:text-white'
+                  selectedTemplate.theme === 'traditional' ? 'border-[#007AFF] bg-[#007AFF]/5 text-[#007AFF] dark:bg-[#007AFF]/10' : 'border-black/5 dark:border-white/5 dark:text-white'
                 }`}
               >
                 <Palette className="w-4.5 h-4.5" />
@@ -225,45 +225,45 @@ export const TemplateEditor: React.FC<TemplateEditorProps> = ({ currentCompanyId
             </div>
           </div>
 
-          <div className="border-t border-slate-100 dark:border-slate-700/50 pt-5 space-y-5">
+          <div className="border-t border-black/5 dark:border-white/5 pt-5 space-y-5">
             {/* Custom Theme Configs */}
             <div>
-              <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Template Display Name</label>
+              <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Template Display Name</label>
               <input 
                 type="text"
                 value={selectedTemplate.name}
                 onChange={e => updateField('name', e.target.value)}
-                className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2 text-sm focus:outline-none dark:text-white"
+                className="apple-input w-full"
               />
             </div>
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Brand Accent Color</label>
+                <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Brand Accent Color</label>
                 <div className="flex items-center space-x-2">
                   <input 
                     type="color"
                     value={selectedTemplate.primaryColor}
                     onChange={e => updateField('primaryColor', e.target.value)}
-                    className="w-8 h-8 rounded cursor-pointer border-0 bg-transparent"
+                    className="w-8 h-8 rounded-lg cursor-pointer border-0 bg-transparent"
                   />
                   <input 
                     type="text"
                     value={selectedTemplate.primaryColor.toUpperCase()}
                     onChange={e => updateField('primaryColor', e.target.value)}
-                    className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-1 text-xs font-mono dark:text-white"
+                    className="apple-input w-full text-xs font-mono font-bold py-1.5"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Primary Typography</label>
+                <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Typography</label>
                 <select
                   value={selectedTemplate.fontFamily}
                   onChange={e => updateField('fontFamily', e.target.value)}
-                  className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs focus:outline-none dark:text-white"
+                  className="apple-input w-full text-xs"
                 >
-                  <option value="Inter">Inter (Sleek/Standard)</option>
+                  <option value="Inter">Inter (Standard)</option>
                   <option value="Outfit">Outfit (Modern Rounded)</option>
                 </select>
               </div>
@@ -271,11 +271,11 @@ export const TemplateEditor: React.FC<TemplateEditorProps> = ({ currentCompanyId
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Logo Position</label>
+                <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Logo Position</label>
                 <select
                   value={selectedTemplate.logoPosition}
                   onChange={e => updateField('logoPosition', e.target.value)}
-                  className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs focus:outline-none dark:text-white"
+                  className="apple-input w-full text-xs"
                 >
                   <option value="left">Left Align</option>
                   <option value="center">Center Align</option>
@@ -284,11 +284,11 @@ export const TemplateEditor: React.FC<TemplateEditorProps> = ({ currentCompanyId
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Table Print Layout</label>
+                <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Table Print Style</label>
                 <select
                   value={selectedTemplate.tableStyle}
                   onChange={e => updateField('tableStyle', e.target.value)}
-                  className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs focus:outline-none dark:text-white"
+                  className="apple-input w-full text-xs"
                 >
                   <option value="striped">Zebra Striped Rows</option>
                   <option value="grid">Structured Grid</option>
@@ -298,8 +298,8 @@ export const TemplateEditor: React.FC<TemplateEditorProps> = ({ currentCompanyId
             </div>
 
             {/* Toggle Config Blocks */}
-            <div className="space-y-3 bg-slate-50 dark:bg-slate-900/40 p-4 rounded-xl">
-              <span className="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Toggle Layout Elements</span>
+            <div className="space-y-3 bg-black/[0.015] dark:bg-white/[0.015] p-4 rounded-2xl border border-black/5 dark:border-white/5">
+              <span className="block text-[9px] font-bold text-slate-400 uppercase tracking-wider mb-2">Toggle Layout Elements</span>
               
               <label className="flex items-center justify-between cursor-pointer">
                 <span className="text-xs font-medium dark:text-slate-350">Show Company Header Letterhead</span>
@@ -307,7 +307,7 @@ export const TemplateEditor: React.FC<TemplateEditorProps> = ({ currentCompanyId
                   type="checkbox"
                   checked={selectedTemplate.showHeader}
                   onChange={e => updateField('showHeader', e.target.checked)}
-                  className="rounded text-blue-600 focus:ring-blue-500/20"
+                  className="rounded text-[#007AFF] focus:ring-[#007AFF]/20"
                 />
               </label>
 
@@ -317,7 +317,7 @@ export const TemplateEditor: React.FC<TemplateEditorProps> = ({ currentCompanyId
                   type="checkbox"
                   checked={selectedTemplate.showFooter}
                   onChange={e => updateField('showFooter', e.target.checked)}
-                  className="rounded text-blue-600 focus:ring-blue-500/20"
+                  className="rounded text-[#007AFF] focus:ring-[#007AFF]/20"
                 />
               </label>
 
@@ -327,7 +327,7 @@ export const TemplateEditor: React.FC<TemplateEditorProps> = ({ currentCompanyId
                   type="checkbox"
                   checked={selectedTemplate.showBankDetails}
                   onChange={e => updateField('showBankDetails', e.target.checked)}
-                  className="rounded text-blue-600 focus:ring-blue-500/20"
+                  className="rounded text-[#007AFF] focus:ring-[#007AFF]/20"
                 />
               </label>
 
@@ -337,7 +337,7 @@ export const TemplateEditor: React.FC<TemplateEditorProps> = ({ currentCompanyId
                   type="checkbox"
                   checked={selectedTemplate.showSignatureArea}
                   onChange={e => updateField('showSignatureArea', e.target.checked)}
-                  className="rounded text-blue-600 focus:ring-blue-500/20"
+                  className="rounded text-[#007AFF] focus:ring-[#007AFF]/20"
                 />
               </label>
 
@@ -347,7 +347,7 @@ export const TemplateEditor: React.FC<TemplateEditorProps> = ({ currentCompanyId
                   type="checkbox"
                   checked={selectedTemplate.showSealArea}
                   onChange={e => updateField('showSealArea', e.target.checked)}
-                  className="rounded text-blue-600 focus:ring-blue-500/20"
+                  className="rounded text-[#007AFF] focus:ring-[#007AFF]/20"
                 />
               </label>
 
@@ -357,39 +357,39 @@ export const TemplateEditor: React.FC<TemplateEditorProps> = ({ currentCompanyId
                   type="checkbox"
                   checked={selectedTemplate.showWatermark}
                   onChange={e => updateField('showWatermark', e.target.checked)}
-                  className="rounded text-blue-600 focus:ring-blue-500/20"
+                  className="rounded text-[#007AFF] focus:ring-[#007AFF]/20"
                 />
               </label>
             </div>
 
             {selectedTemplate.showWatermark && (
               <div>
-                <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Watermark Background Text</label>
+                <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Watermark Background Text</label>
                 <input 
                   type="text"
                   value={selectedTemplate.watermarkText}
                   onChange={e => updateField('watermarkText', e.target.value.toUpperCase())}
-                  className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2 text-sm focus:outline-none dark:text-white font-mono"
+                  className="apple-input w-full font-mono font-bold uppercase"
                 />
               </div>
             )}
           </div>
 
           {/* Action Row */}
-          <div className="flex flex-col space-y-2 pt-4 border-t border-slate-100 dark:border-slate-700/50">
+          <div className="flex flex-col space-y-2 pt-4 border-t border-black/5 dark:border-white/5">
             {!selectedTemplate.isDefault && (
               <button 
                 type="button" 
                 onClick={handleSetDefault}
-                className="w-full inline-flex items-center justify-center px-4 py-2 text-xs font-bold text-blue-700 bg-blue-50 dark:bg-blue-900/20 dark:text-blue-400 hover:bg-blue-100 rounded-xl transition-all"
+                className="apple-btn-secondary text-xs text-[#007AFF] hover:text-[#005cb8]"
               >
-                <Star className="w-4 h-4 mr-2 text-blue-600" /> Set as Default for Company
+                <Star className="w-4 h-4 mr-2" /> Set as Default for Company
               </button>
             )}
             <button 
               type="button" 
               onClick={handleDuplicate}
-              className="w-full inline-flex items-center justify-center px-4 py-2 text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-xl transition-all"
+              className="apple-btn-secondary text-xs"
             >
               <Copy className="w-4 h-4 mr-2" /> Duplicate Template Configuration
             </button>

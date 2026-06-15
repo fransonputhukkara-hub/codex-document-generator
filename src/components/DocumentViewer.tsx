@@ -69,9 +69,15 @@ export const DocumentViewer: React.FC<DocumentViewerProps> = ({
     );
   }
 
-  const activeCompany = companies.find(c => c.id === doc.companyId) || companies[0];
-  const activeTemplate = templates.find(t => t.id === selectedTemplateId) || templates[0];
-  const activeLetterhead = letterheads.find(l => l.id === selectedLetterheadId) || letterheads[0];
+  const activeCompany = companies.find(c => c.id === doc.companyId) || companies[0] || {} as Company;
+  const activeTemplate = templates.find(t => t.id === selectedTemplateId) || templates[0] || { 
+    id: '', name: '', companyId: 'all', theme: 'modern', primaryColor: '#2563eb', fontFamily: 'Inter',
+    logoPosition: 'left', showHeader: true, showFooter: true, showWatermark: false, watermarkText: '',
+    showBankDetails: true, showSignatureArea: true, showSealArea: true, tableStyle: 'striped', isDefault: true
+  } as DocumentTemplate;
+  const activeLetterhead = letterheads.find(l => l.id === selectedLetterheadId) || letterheads[0] || {
+    id: '', name: '', companyId: '', showHeader: true, showFooter: true, showWatermark: false
+  } as Letterhead;
 
   // Helper formats
   const formatCurrency = (val: number) => {
@@ -199,9 +205,21 @@ export const DocumentViewer: React.FC<DocumentViewerProps> = ({
 
   // Share via WhatsApp click link
   const handleWhatsAppShare = () => {
-    const text = `Hello *${doc.customerName}*,\n\nHere are the details for *${doc.docType.toUpperCase().replace('_', ' ')} ${doc.docNumber}*:\n*Total Amount:* ${formatCurrency(doc.grandTotal)}\n*Date:* ${doc.date}\n\nYou can view your invoice inside our portal.`;
+    const text = `Hello *${doc.customerName}*,\n\nHere are the details for *${doc.docType.toUpperCase().replace('_', ' ')} ${doc.docNumber}*:\n*Total Amount:* ${formatCurrency(doc.grandTotal)}\n*Date:* ${doc.date}\n\nThank you for your business!`;
     const encoded = encodeURIComponent(text);
-    const link = `https://api.whatsapp.com/send?phone=${doc.customerDetails.phone.replace(/[^0-9]/g, '')}&text=${encoded}`;
+    // Strip spaces/dashes/parens but preserve digits and leading +
+    const rawPhone = doc.customerDetails.phone || '';
+    const cleaned = rawPhone.replace(/[^\d+]/g, '');
+    // Ensure country code — assume India (+91) if not present
+    let phoneWithCC: string;
+    if (cleaned.startsWith('+')) {
+      phoneWithCC = cleaned.slice(1); // remove + for wa.me URL
+    } else if (cleaned.startsWith('91') && cleaned.length === 12) {
+      phoneWithCC = cleaned;
+    } else {
+      phoneWithCC = '91' + cleaned.replace(/^0/, '');
+    }
+    const link = `https://api.whatsapp.com/send?phone=${phoneWithCC}&text=${encoded}`;
     window.open(link, '_blank');
   };
 

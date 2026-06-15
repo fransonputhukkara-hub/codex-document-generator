@@ -160,17 +160,57 @@
 
 /* A4 Print Layout Optimization */
 @media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
   body {
     background: white !important;
     color: black !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
+  /* Hide all UI chrome */
+  header,
+  aside,
+  nav,
   .no-print {
     display: none !important;
   }
 
   .print-only {
     display: block !important;
+  }
+
+  /* Make the main container full width */
+  main,
+  .flex-1 {
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  /* Remove frosted glass effects from document */
+  #a4-document-preview-pane {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    min-height: auto !important;
+    padding: 10mm !important;
+    background: white !important;
+    color: black !important;
+  }
+
+  /* Ensure dark mode classes don't affect print */
+  .dark #a4-document-preview-pane,
+  .dark body {
+    background: white !important;
+    color: black !important;
   }
 
   .print-card {
@@ -182,8 +222,8 @@
   }
 
   @page {
-    size: A4;
-    margin: 10mm;
+    size: A4 portrait;
+    margin: 0;
   }
 }
 

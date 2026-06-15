@@ -594,14 +594,7 @@ export const DocumentViewer: React.FC<DocumentViewerProps> = ({
                     <p><span className="text-slate-400 font-semibold">Validity Expire:</span> {doc.validityDate}</p>
                   )}
 
-                  {/* Simulated QR Code encoding bill totals */}
-                  <div className="flex justify-end pt-2">
-                    <div className="w-16 h-16 bg-white border p-1 rounded shadow-sm flex flex-col items-center justify-center relative">
-                      {/* Visual QR Code grid lines */}
-                      <div className="w-14 h-14 bg-[radial-gradient(#000_20%,transparent_20%)] bg-[size:4px_4px]" />
-                      <span className="absolute bottom-0 text-[6px] font-mono scale-[0.8] text-slate-400 font-bold bg-white px-0.5">PAY QR</span>
-                    </div>
-                  </div>
+
                 </div>
               </div>
             )}
@@ -710,7 +703,6 @@ export const DocumentViewer: React.FC<DocumentViewerProps> = ({
                       style={{ backgroundColor: activeTemplate.primaryColor }}
                     >
                       <th className="p-3 rounded-l">Item Description</th>
-                      <th className="p-3">HSN/SAC</th>
                       <th className="p-3 text-right">Qty</th>
                       <th className="p-3 text-right">Rate</th>
                       <th className="p-3 text-right">Discount</th>
@@ -736,7 +728,6 @@ export const DocumentViewer: React.FC<DocumentViewerProps> = ({
                             <div className="text-[10px] text-slate-450 italic mt-0.5">{item.description}</div>
                           )}
                         </td>
-                        <td className="p-3 font-mono">{item.hsnCode || '-'}</td>
                         <td className="p-3 text-right font-medium">{item.quantity} {item.unit}</td>
                         <td className="p-3 text-right font-mono">{formatCurrency(item.rate)}</td>
                         <td className="p-3 text-right text-green-650 font-mono">
@@ -762,7 +753,6 @@ export const DocumentViewer: React.FC<DocumentViewerProps> = ({
                 <table className="w-full text-[10px] text-left">
                   <thead>
                     <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-400 font-bold uppercase tracking-wider">
-                      <th className="py-1">HSN/SAC</th>
                       <th className="py-1 text-right">Taxable Value</th>
                       {activeCompany.gstNumber.substr(0, 2) === doc.customerDetails.gstNumber?.substr(0, 2) ? (
                         <>
@@ -787,7 +777,6 @@ export const DocumentViewer: React.FC<DocumentViewerProps> = ({
                       
                       return (
                         <tr key={item.id} className="text-slate-600 dark:text-slate-400">
-                          <td className="py-1.5">{item.hsnCode}</td>
                           <td className="py-1.5 text-right">{formatCurrency(baseVal)}</td>
                           {activeCompany.gstNumber.substr(0, 2) === doc.customerDetails.gstNumber?.substr(0, 2) ? (
                             <>
